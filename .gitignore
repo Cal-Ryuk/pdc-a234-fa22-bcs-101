@@ -1,0 +1,9 @@
+log.txt
+*.raw
+__pycache__/
+gpu/naive
+gpu/optimized
+gpu/async
+cloud_edge/blur_cpu
+*.nsys-rep
+*.sqlite
