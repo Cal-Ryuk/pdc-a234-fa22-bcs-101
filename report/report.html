@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>FA22-BCS-101 - CSC334 Assignment 3 & 4</title>
+<style>
+@page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10.6pt; line-height: 1.32; color:#111; }
+h1 { font-size: 15pt; margin: 0 0 2px 0; text-align:center; }
+.sub { text-align:center; font-size:10pt; margin-bottom:6px; }
+h2 { font-size: 12.5pt; border-bottom: 1.5px solid #2a6fdb; margin: 10px 0 4px 0; padding-bottom:1px; color:#1d4f9e; }
+h3 { font-size: 10.8pt; margin: 7px 0 2px 0; }
+p { margin: 3px 0 4px 0; text-align: justify; }
+table { border-collapse: collapse; font-size: 9.3pt; margin: 4px 0; }
+th, td { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+th { background: #eef3fb; }
+img { display:block; margin: 4px auto; break-inside: avoid; }
+table, .two, .cap { break-inside: avoid; } h2, h3 { break-after: avoid; }
+.cap { font-size: 8.6pt; text-align:center; color:#333; margin: 0 0 5px 0; }
+.two { display:flex; gap:10px; align-items:flex-start; }
+.two > div { flex:1; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+.pb { page-break-before: always; }
+.meta td { border:none; text-align:left; padding:0 8px; font-size:9.6pt; }
+.note { font-size: 9pt; color:#333; }
+ul { margin: 2px 0 4px 18px; padding:0; } li { margin: 1px 0; }
+</style></head><body>
+
+<h1>CSC334 Parallel &amp; Distributed Computing — Assignment 3 &amp; 4</h1>
+<div class="sub">COMSATS University Islamabad · BCS-8 · Instructor: Anum Zehra · Fall 2026</div>
+<table class="meta" style="margin:0 auto 4px auto"><tr><td><b>Name:</b> Zain ul Hassan</td><td><b>Roll:</b> FA22-BCS-101</td><td><b>Repository:</b> github.com/Cal-Ryuk/pdc-a234-fa22-bcs-101</td></tr></table>
+<p class="note"><b>Test machines.</b> <i>Edge/laptop:</i> Intel Core i5-13500HX laptop, Linux VM with 4 vCPU (2 cores × 2 hyper-threads), 4 GB, Ubuntu 22.04, Python 3.10 — used for Part I, the edge side of Part IV and the Part V timings. <i>Cloud VM:</i> remote 2-vCPU Intel Xeon @ 2.30 GHz Linux VM, 8 GB, Ubuntu 24.04 — used for Part II, the cloud side of Part IV and the Spark UI screenshots. <i>GPU:</i> Google Colab, NVIDIA Tesla T4 (sm_75), driver 580.82, CUDA 13.0 — Part III. Inputs: <code>gen_log.py FA22-BCS-101</code> (500,000 lines) and <code>gen_image.py FA22-BCS-101</code> (4096×4096).</p>
+
+<h2>1. Architecture</h2>
+<h3>Part I — three versions of the Parse → Filter/Transform → Aggregate pipeline</h3>
+<img src="fig/arch_p1.png" style="width:86%">
+<p class="cap">Fig 1. (1) <b>data parallelism</b>: the same three stages run on N disjoint chunks of the data; (2) <b>task/pipeline parallelism</b>: the stages themselves are split into three processes connected by bounded queues; (3) version 1 rebuilt with threads.</p>
+<div class="two"><div>
+<h3>Part II — election cluster (XML-RPC)</h3>
+<img src="fig/arch_p2.png" style="width:52%">
+<p class="cap">Fig 2. Five OS processes, each an <code>xmlrpc.server</code> on port 9000+id that knows all 5 peer URLs. RPCs: <code>election</code>, <code>coordinator</code>, <code>heartbeat</code>, <code>status</code>.</p>
+</div><div>
+<h3>Part V — Spark standalone cluster</h3>
+<img src="fig/arch_p5.png" style="width:100%">
+<p class="cap">Fig 3. One master, two worker processes (1 core each); each worker hosts one executor that runs map tasks (<code>flatMap → (path,1)</code>) and, after the shuffle, reduce tasks (<code>reduceByKey</code>).</p>
+</div></div>
+<h3>Part III — GPU kernel thread/block layout</h3>
+<img src="fig/arch_p3.png" style="width:90%">
+<p class="cap">Fig 4. Naive: 16×16 blocks, 256×256 grid, one thread per output pixel, 25 global loads each. Optimized: 32×16 blocks (one warp = one 32-pixel row ⇒ coalesced), 128×256 grid, a 36×20 shared tile with halo. Async: the image in 4 bands of 1024 rows, one CUDA stream per band.</p>
+<p><b>Why XML-RPC for Part II.</b> I used Python's <code>xmlrpc.server</code>/<code>xmlrpc.client</code>. Every Bully message is a request that expects a reply (ELECTION expects OK, a heartbeat expects ALIVE), so request/response RPC fits better than raw sockets, where I would have to write my own framing and message parsing. It is in the standard library, so there is nothing to install and no <code>.proto</code> compile step like gRPC needs. A custom transport sets a 0.5 s socket timeout, so a dead peer fails fast (<code>ConnectionRefused</code>/timeout) and the failure detector reacts quickly. The threaded server lets a node answer an ELECTION while its own election is in progress.</p>
+
+<h2>2. Speedup</h2>
+<h3>Part I — data parallelism (multiprocessing) vs. multithreading, 500,000 lines, median of 5 runs</h3>
+<div class="two"><div style="flex:0 0 37%">
+<table style="width:100%"><tr><th>N</th><th>processes (s)</th><th>speedup</th><th>threads (s)</th><th>speedup</th></tr>
+<tr><td>1</td><td>0.574</td><td>1.00</td><td>0.572</td><td>1.00</td></tr>
+<tr><td>2</td><td>0.315</td><td>1.82</td><td>0.586</td><td>0.98</td></tr>
+<tr><td>4</td><td>0.214</td><td>2.69</td><td>0.586</td><td>0.98</td></tr>
+<tr><td>8</td><td>0.214</td><td>2.68</td><td>0.592</td><td>0.97</td></tr></table>
+<p class="note">All three versions produce identical results: 2xx 410,306 · 3xx 24,934 · 4xx 49,693 · 5xx 15,067; top IP 149.193.98.235 with 302 requests (<code>summary_&lt;mode&gt;.json</code>, raw runs in <code>results.csv</code>).</p>
+</div><div><img src="fig/part1_speedup.png" style="width:100%"></div></div>
+<p><b>Data parallelism</b> scales sub-linearly: 1.82× on 2 workers and 2.69× on 4. It flattens at 8 because the VM has only 4 logical CPUs, and those are 2 physical cores with hyper-threading, so workers 3–4 share execution units with workers 1–2. Process start-up, pickling the partial results and the root-side merge are serial costs that also cap the speedup (Amdahl's law).</p>
+<p><b>Threading vs. multiprocessing (GIL).</b> The threaded version runs exactly the same chunks and code, but stays at about 0.58 s for every N, with a slight slowdown as N grows. CPython's Global Interpreter Lock lets only one thread execute Python bytecode at a time. Our stages are pure-Python, CPU-bound work (regex match, string → int, dict updates) with almost no I/O that would release the lock. The threads therefore just take turns on one core, and the extra lock hand-offs and context switches make it slightly slower. Each process in the multiprocessing version has its own interpreter and its own GIL, so 4 processes really run on 4 CPUs. Threads only help here if the work releases the GIL (I/O, or C extensions like NumPy).</p>
+<h3>Part I — task / pipeline parallelism</h3>
+<img src="fig/part1_pipeline_trace.png" style="width:100%">
+<p class="cap">Fig 5. Real per-chunk start/end times logged by each stage process (<code>pipeline_trace.csv</code>). Bars for different chunks overlap vertically, e.g. at t≈0.053 s Aggregate works on chunk 1 while Filter works on chunk 3 and Parse on chunk 4. In this run all three stages were busy at the same instant 11 times.</p>
+<p><b>Throughput:</b> single-process baseline (same three stages, one after another) 0.581 s = <b>860,877 lines/s</b>. Pipeline with 3 stage processes 0.487 s = <b>1,026,361 lines/s</b> (1.19×). The pipeline gains less than data parallelism because its speed is limited by the slowest stage: Parse was busy 0.272 s vs. 0.167 s for Filter and 0.108 s for Aggregate. On top of that, every chunk's records are pickled through two queues. Pipeline parallelism also cannot use more than 3 workers, whatever the core count.</p>
+
+<h3>Part III — GPU kernels on a Tesla T4 (4096×4096, 5×5 box blur, 50 timed launches)</h3>
+<table style="width:100%"><tr><th>version</th><th>block / grid</th><th>kernel_ms</th><th>speedup_vs_naive</th><th>total incl. transfers</th><th>registers / smem (ptxas)</th><th>wrong pixels vs CPU</th></tr>
+<tr><td>naive</td><td>16×16 / 256×256</td><td>1.954</td><td>1.00</td><td>—</td><td>56 regs, 0 B smem</td><td>0</td></tr>
+<tr><td>optimized</td><td>32×16 / 128×256</td><td>1.183</td><td>1.65</td><td>—</td><td>30 regs, 740 B smem</td><td>0</td></tr>
+<tr><td>async (4 streams)</td><td>32×16 / 128×64 per band</td><td>1.083</td><td>1.80</td><td><b>async_ms 2.067</b> (vs 3.592 sync)</td><td>30 regs, 740 B smem</td><td>0</td></tr></table>
+<img src="fig/gpu_results.png" style="width:100%">
+<p class="cap">Fig 6. Left: compute-only time. Right: cudaEvent timeline of one asynchronous run. Band k+1's host→device copy runs while band k's kernel and device→host copy run, so the 4-stream run finishes in 2.07 ms instead of 3.59 ms for copy-all → kernel → copy-all (42.5% less).</p>
+<img src="fig/gpu_profiler_evidence.png" style="width:72%">
+<p class="cap">Fig 7. Colab screenshot of compiler and profiler diagnostics. <code>ptxas -v</code> reports <b>740 bytes smem</b> for <code>blur_shared</code> and none for <code>blur_naive</code>. Nsight Compute shows naive = <b>0</b> shared-memory load wavefronts and <b>1.17 GB</b> of global loads; optimized = <b>13,107,200</b> shared-memory load wavefronts and only <b>81 MB</b> of global loads (14× less), with DRAM reads 75.9 → 30.1 MB. The nsys stats show the async run's 4.2 MB per-band copies (raw text: <code>gpu/results/</code>).</p>
+<p>The optimized kernel is 1.65× faster because each input byte is fetched from global memory about once per block instead of up to 25 times. Its 32-wide blocks make every warp read one contiguous, aligned 32-byte row segment (coalesced). The gain is moderate rather than 10×+ because the T4's L1/L2 caches already absorb many of the naive kernel's overlapping reads: DRAM traffic only falls 2.5× even though L1 global loads fall 14×. With only 25 integer adds per pixel, the blur stays memory-bound. The async version's compute is the same kernel; its real win is hiding about 1.5 ms of PCIe transfer behind computation.</p>
+
+<h2>3. Fault Tolerance (Part II)</h2>
+<img src="fig/election_before.png" style="width:74%">
+<p class="cap">Fig 8. <code>election_log.txt</code> <b>before</b> the kill: all five nodes boot, node4 (highest id) wins, and every node logs RECV COORDINATOR from node4.</p>
+<img src="fig/election_after.png" style="width:74%">
+<p class="cap">Fig 9. <code>election_log.txt</code> <b>after</b> <code>kill -9</code> on node4 (highlighted rows: kill at 20:03:23.021 → node1 declares the leader dead at 25.420 → survivors agree on node3 at 25.439).</p>
+<table style="width:100%"><tr><th>test (failover_test.py, no survivor restarted)</th><th>failure detected (3 missed heartbeats)</th><th>new leader agreed by all survivors</th><th>expected = highest alive</th><th>≤ 10 s</th></tr>
+<tr><td>kill -9 node4 (leader)</td><td><b>2.40 s</b> after kill</td><td>node3, <b>2.42 s</b> after kill</td><td>node3 ✔</td><td>PASS</td></tr>
+<tr><td>then kill -9 node3 (new leader)</td><td>≈2.0 s</td><td>node2, <b>2.06 s</b> after kill</td><td>node2 ✔</td><td>PASS</td></tr>
+<tr><td>restart node4 (recovers)</td><td>—</td><td>node4 bullies back, 1.04 s</td><td>node4 ✔</td><td>—</td></tr></table>
+<p>Heartbeats go out every 1 s with a 0.5 s timeout, and 3 consecutive misses trigger an election. The worst-case detection time is therefore about 3.5 s, and the election itself takes about 5 ms on a LAN: node1 sends ELECTION to nodes 2–4, nodes 2 and 3 answer OK and start their own elections, node3 gets no OK from node4 within 1 s, declares itself leader and sends COORDINATOR to everyone. Every message is appended to the shared log with a single <code>O_APPEND</code> write, so lines from different processes never interleave.</p>
+
+<h2>4. Cloud vs. Edge (Part IV)</h2>
+<p>Program: <code>cloud_edge/blur_cpu.c</code>, the Part-III 5×5 box blur on the CPU, parallelised with OpenMP (<code>gcc -O3 -fopenmp</code>), averaged over 10 runs. Both machines produced the same output checksum (2114390673) from the same input (md5 dce6cd97…).</p>
+<table style="width:100%"><tr><th></th><th>1 thread</th><th>2 threads</th><th>all vCPUs</th><th>copy input to cloud</th><th>end-to-end for one blur</th></tr>
+<tr><td><b>Edge</b> — laptop i5-13500HX, 4 vCPU</td><td>62.4 ms</td><td>31.5 ms</td><td><b>21.4 ms</b> (4 thr)</td><td>0 (data is local)</td><td><b>≈ 0.02 s</b></td></tr>
+<tr><td><b>Cloud VM</b> — Xeon 2.30 GHz, 2 vCPU</td><td>76.1 ms</td><td>37.1 ms</td><td><b>37.1 ms</b> (2 thr)</td><td><b>9.42 s</b> for image.raw (16.8 MB)<br>17.29 s for log.txt (38.4 MB)</td><td><b>≈ 9.46 s</b></td></tr></table>
+<p class="note">Transfer measured end-to-end over the internet: copy started on the edge, arrival of the complete file logged on the VM by a 10 ms polling watcher, md5 verified. The two sizes give ≈2.7 MB/s (≈22 Mbit/s) uplink plus ≈3.2 s fixed per-transfer overhead (details in <code>cloud_edge/timing_notes.md</code>).</p>
+<p><b>Discussion.</b> On a per-core basis the cloud VM was not faster. Its 2.3 GHz Xeon took 76 ms per blur on one thread against 62 ms on the laptop's i5. Like a free-tier instance, it had only 2 vCPUs, so the laptop's 4 threads won outright (21 ms vs 37 ms). The VM's real advantage under the IaaS model is elasticity, not this instance: you rent compute by the hour, can resize to a 32-vCPU or GPU instance in minutes, and pay nothing for hardware you are not using. Even so, the network wipes out that advantage for this job. Uploading one 16.8 MB image took 9.4 s, about 450× longer than computing on it locally, so offloading a single blur makes it roughly 250× slower end to end. The cloud only wins when the data is already there, or when it is uploaded once and reused for many heavy computations (training, batch analytics over months of logs), so the transfer cost is amortised. Following the fog/edge computing idea, I would keep work on the edge device when the data is produced there and is large relative to the computation: camera or sensor frame filtering, log pre-aggregation, anything latency-sensitive (a robot or a game reacting within milliseconds), anything that must keep working when the uplink is slow or down, or privacy-sensitive raw data. The edge should send only small results, such as aggregates or detected events, up to the cloud.</p>
+
+<h2>5. MapReduce Scaling (Part V)</h2>
+<div class="two"><div>
+<table style="width:100%"><tr><th>input</th><th>workers</th><th>job time (median)</th><th>incl. app start-up</th></tr>
+<tr><td rowspan="2">log.txt (500k lines)</td><td>1</td><td>2.50 s (2.45/2.50/2.59)</td><td>4.64 s</td></tr>
+<tr><td>2</td><td>2.48 s (2.47/2.48/2.58)</td><td>5.33 s</td></tr>
+<tr><td rowspan="2">log.txt ×8 (4M lines)</td><td>1</td><td>6.34 s (6.36/6.31)</td><td>8.47 s</td></tr>
+<tr><td>2</td><td><b>4.57 s</b> (4.46/4.68) → 1.39×</td><td>7.50 s</td></tr></table>
+<p class="note"><code>mapreduce_metrics.json</code>: {"roll": "FA22-BCS-101", "workers": 2, "elapsed_seconds": 2.48, "top_path": "/checkout", "top_count": 62770}.</p>
+</div><div style="flex:0 0 33%">
+<table style="width:100%"><tr><th>rank</th><th>path</th><th>count</th></tr>
+<tr><td>1</td><td>/checkout</td><td>62,770</td></tr><tr><td>2</td><td>/index.html</td><td>62,697</td></tr><tr><td>3</td><td>/images/logo.png</td><td>62,610</td></tr><tr><td>4</td><td>/api/items</td><td>62,561</td></tr><tr><td>5</td><td>/login</td><td>62,543</td></tr><tr><td>6</td><td>/about</td><td>62,443</td></tr><tr><td>7</td><td>/favicon.ico</td><td>62,328</td></tr><tr><td>8</td><td>/api/search</td><td>62,048</td></tr></table>
+<p class="note">gen_log.py only uses 8 distinct paths, so the "top-20" contains all 8 (sum = 500,000). It matches <code>cat log.txt | mapper.py | sort | reducer.py</code>.</p>
+</div></div>
+<p>Timings are from a standalone cluster on the 4-vCPU laptop VM (master + 1 or 2 worker processes, 1 core and one executor each). On the 36 MB log the second worker made no difference (2.50 → 2.48 s). The map work is only about 1 s of CPU, and the rest is fixed cost (scheduling, starting the Python workers inside each executor, a shuffle, collecting results), so Amdahl's law dominates. With 8× more data the same job got 1.39× faster with 2 workers, which shows the scaling appears once the parallel map phase dominates. On the laptop, Spark's REST API confirmed the split: stage 0 (map) ran 4 + 4 tasks and stage 1 (reduce) 2 + 2 tasks on executors 0 and 1 (<code>mapreduce/evidence/</code>).</p>
+<div class="two"><div><img src="fig/ui/spark_master_ui.png" style="width:100%">
+<p class="cap">Fig 10. Spark master UI (:8080) while the job is RUNNING: 2 workers ALIVE, each "1 (1 Used)" core, running app <code>top20-paths-FA22-BCS-101-2w</code> holding 2 cores; the earlier 1w/2w runs are listed below it.</p>
+</div><div><img src="fig/ui/spark_executors_ui.png" style="width:100%">
+<p class="cap">Fig 11. Application UI, Executors tab: the job's 12 tasks were split 6 / 6 between executor 0 and executor 1 (each read ≈18.7 MB of input and exchanged shuffle data), so the job really was distributed. Screenshots taken from the identical 2-worker cluster on the cloud VM, where a browser could reach the UI.</p>
+
+</div></div>
+<h2>6. Discussions</h2>
+<h3>CAP theorem — which side does the Bully design favour?</h3>
+<p>When a partition cuts the leader off from the rest of the cluster, this design chooses <b>Availability</b> over <b>Consistency</b>, and partitions are tolerated only in the sense that both sides keep running. The followers cannot tell a crashed leader from an unreachable one. After three missed heartbeats they assume it is dead and elect the highest-ID node on their side. The old leader never hears about this and still believes it leads. So each side of the partition has a leader that can start the Part-I pipeline and make decisions. The system stays available, but there are two "truths" (split brain), which is exactly what consistency forbids. When the partition heals, the Bully rule repairs things, since the higher ID simply bullies the lower one, but any conflicting work done meanwhile is already done. To favour <b>Consistency</b> instead, a leader would need a <b>majority quorum</b>: a node becomes leader only after 3 of the 5 nodes vote for it, and a leader that cannot reach a majority must step down (leader leases). Every decision would also carry an epoch/term number, so a stale leader's commands get rejected. This is what Raft, Paxos and ZooKeeper do. The cost is lost availability: the minority side, and the whole cluster if no majority can talk, refuses to elect anyone or do work until the partition heals.</p>
+<h3>GPU data-parallelism (Part III) vs. MapReduce distributed data-parallelism (Part V)</h3>
+<p>Both apply the same operation to many data items independently, but at very different scales of grain and size. A GPU runs thousands of tiny, lock-step threads that share one device memory. It suits <b>fine-grained, regular, compute-dense</b> work on data that fits in a few GB, such as image filters, matrix and tensor operations, or simulations, where neighbouring threads can share data through on-chip shared memory and a kernel finishes in milliseconds, as our 1.2 ms blur did. MapReduce runs coarse tasks on separate machines with separate memories and disks. It suits <b>coarse-grained, I/O-heavy, embarrassingly parallel</b> work on data far larger than any one machine, such as terabytes of logs, indexing or ETL, and it adds fault tolerance by re-running failed tasks, while the data stays where it is stored. You would not swap one for the other. The blur on Spark would pay seconds of scheduling, serialization and shuffle cost for work a T4 does in about 1 ms, and a 5×5 stencil needs neighbour (halo) exchange that MapReduce's independent key/value model handles badly. Counting paths over terabytes on a GPU would be limited by PCIe and a 16 GB memory, string parsing and hash-map updates suit GPU SIMT execution poorly, and if the single node failed, the whole job would be lost. In practice the two are combined, with GPUs inside each node of a distributed cluster.</p>
+
+<h3>Repository layout</h3>
+<p class="note"><code>gen_log.py</code>, <code>gen_image.py</code>, <code>pipeline/</code> (data_parallel.py, pipeline.py, threaded.py, common.py), <code>summary_*.json</code>, <code>results.csv</code>, <code>pipeline_trace.csv</code>, <code>election/</code> (node.py, failover_test.py, election_log.txt), <code>gpu/</code> (naive.cu, optimized.cu, async.cu, common.h, run_gpu.sh, results/), <code>kernel_metrics_*.json</code>, <code>cloud_edge/</code> (blur_cpu.c, timing notes and raw runs), <code>mapreduce/</code> (mapper.py, reducer.py, spark_job.py, spark_cluster.sh, metrics, evidence/), <code>mapreduce_metrics.json</code>, <code>report/</code>, README.md.</p>
+</body></html>

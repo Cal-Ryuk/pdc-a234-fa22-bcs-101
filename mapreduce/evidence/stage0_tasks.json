@@ -1,0 +1,521 @@
+[ {
+  "taskId" : 0,
+  "index" : 0,
+  "attempt" : 0,
+  "partitionId" : 0,
+  "launchTime" : "2026-12-14T15:24:50.692GMT",
+  "duration" : 1249,
+  "executorId" : "0",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 263,
+    "executorDeserializeCpuTime" : 200155677,
+    "executorRunTime" : 901,
+    "executorCpuTime" : 318809369,
+    "resultSize" : 1661,
+    "jvmGcTime" : 19,
+    "resultSerializationTime" : 3,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62491
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 336,
+      "writeTime" : 7982762,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stdout",
+    "stderr" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stderr"
+  },
+  "schedulerDelay" : 82,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 1,
+  "index" : 1,
+  "attempt" : 0,
+  "partitionId" : 1,
+  "launchTime" : "2026-12-14T15:24:50.704GMT",
+  "duration" : 1240,
+  "executorId" : "1",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 263,
+    "executorDeserializeCpuTime" : 203499580,
+    "executorRunTime" : 901,
+    "executorCpuTime" : 318247736,
+    "resultSize" : 1661,
+    "jvmGcTime" : 16,
+    "resultSerializationTime" : 2,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62492
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 338,
+      "writeTime" : 8583112,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stdout",
+    "stderr" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stderr"
+  },
+  "schedulerDelay" : 74,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 2,
+  "index" : 2,
+  "attempt" : 0,
+  "partitionId" : 2,
+  "launchTime" : "2026-12-14T15:24:51.925GMT",
+  "duration" : 198,
+  "executorId" : "1",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 6,
+    "executorDeserializeCpuTime" : 4039596,
+    "executorRunTime" : 173,
+    "executorCpuTime" : 25571967,
+    "resultSize" : 1618,
+    "jvmGcTime" : 13,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62510
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 337,
+      "writeTime" : 1134445,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stdout",
+    "stderr" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stderr"
+  },
+  "schedulerDelay" : 19,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 3,
+  "index" : 3,
+  "attempt" : 0,
+  "partitionId" : 3,
+  "launchTime" : "2026-12-14T15:24:51.937GMT",
+  "duration" : 230,
+  "executorId" : "0",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 4,
+    "executorDeserializeCpuTime" : 3498264,
+    "executorRunTime" : 201,
+    "executorCpuTime" : 28135947,
+    "resultSize" : 1618,
+    "jvmGcTime" : 12,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62504
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 336,
+      "writeTime" : 3192361,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stdout",
+    "stderr" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stderr"
+  },
+  "schedulerDelay" : 25,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 4,
+  "index" : 4,
+  "attempt" : 0,
+  "partitionId" : 4,
+  "launchTime" : "2026-12-14T15:24:52.122GMT",
+  "duration" : 157,
+  "executorId" : "1",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 4,
+    "executorDeserializeCpuTime" : 3192292,
+    "executorRunTime" : 139,
+    "executorCpuTime" : 15753461,
+    "resultSize" : 1575,
+    "jvmGcTime" : 0,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62505
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 336,
+      "writeTime" : 1320054,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stdout",
+    "stderr" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stderr"
+  },
+  "schedulerDelay" : 14,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 5,
+  "index" : 5,
+  "attempt" : 0,
+  "partitionId" : 5,
+  "launchTime" : "2026-12-14T15:24:52.164GMT",
+  "duration" : 159,
+  "executorId" : "0",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 3,
+    "executorDeserializeCpuTime" : 3437313,
+    "executorRunTime" : 141,
+    "executorCpuTime" : 15847048,
+    "resultSize" : 1575,
+    "jvmGcTime" : 0,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62497
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 339,
+      "writeTime" : 1089489,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stdout",
+    "stderr" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stderr"
+  },
+  "schedulerDelay" : 15,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 6,
+  "index" : 6,
+  "attempt" : 0,
+  "partitionId" : 6,
+  "launchTime" : "2026-12-14T15:24:52.277GMT",
+  "duration" : 142,
+  "executorId" : "1",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 4,
+    "executorDeserializeCpuTime" : 3049817,
+    "executorRunTime" : 127,
+    "executorCpuTime" : 12892688,
+    "resultSize" : 1618,
+    "jvmGcTime" : 5,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4915200,
+      "recordsRead" : 62513
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 338,
+      "writeTime" : 1041710,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stdout",
+    "stderr" : "http://127.0.0.1:8082/logPage/?appId=app-20261214152448-0003&executorId=1&logType=stderr"
+  },
+  "schedulerDelay" : 11,
+  "gettingResultTime" : 0
+}, {
+  "taskId" : 7,
+  "index" : 7,
+  "attempt" : 0,
+  "partitionId" : 7,
+  "launchTime" : "2026-12-14T15:24:52.321GMT",
+  "duration" : 148,
+  "executorId" : "0",
+  "host" : "127.0.0.1",
+  "status" : "SUCCESS",
+  "taskLocality" : "PROCESS_LOCAL",
+  "speculative" : false,
+  "accumulatorUpdates" : [ ],
+  "taskMetrics" : {
+    "executorDeserializeTime" : 7,
+    "executorDeserializeCpuTime" : 2969226,
+    "executorRunTime" : 128,
+    "executorCpuTime" : 14073802,
+    "resultSize" : 1618,
+    "jvmGcTime" : 8,
+    "resultSerializationTime" : 0,
+    "memoryBytesSpilled" : 0,
+    "diskBytesSpilled" : 0,
+    "peakExecutionMemory" : 0,
+    "inputMetrics" : {
+      "bytesRead" : 4799447,
+      "recordsRead" : 62488
+    },
+    "outputMetrics" : {
+      "bytesWritten" : 0,
+      "recordsWritten" : 0
+    },
+    "shuffleReadMetrics" : {
+      "remoteBlocksFetched" : 0,
+      "localBlocksFetched" : 0,
+      "fetchWaitTime" : 0,
+      "remoteBytesRead" : 0,
+      "remoteBytesReadToDisk" : 0,
+      "localBytesRead" : 0,
+      "recordsRead" : 0,
+      "remoteReqsDuration" : 0,
+      "shufflePushReadMetrics" : {
+        "corruptMergedBlockChunks" : 0,
+        "mergedFetchFallbackCount" : 0,
+        "remoteMergedBlocksFetched" : 0,
+        "localMergedBlocksFetched" : 0,
+        "remoteMergedChunksFetched" : 0,
+        "localMergedChunksFetched" : 0,
+        "remoteMergedBytesRead" : 0,
+        "localMergedBytesRead" : 0,
+        "remoteMergedReqsDuration" : 0
+      }
+    },
+    "shuffleWriteMetrics" : {
+      "bytesWritten" : 335,
+      "writeTime" : 1308174,
+      "recordsWritten" : 3
+    }
+  },
+  "executorLogs" : {
+    "stdout" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stdout",
+    "stderr" : "http://127.0.0.1:8081/logPage/?appId=app-20261214152448-0003&executorId=0&logType=stderr"
+  },
+  "schedulerDelay" : 13,
+  "gettingResultTime" : 0
+} ]

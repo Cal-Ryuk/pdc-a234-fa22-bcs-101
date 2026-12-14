@@ -1,0 +1,15 @@
+# nsys profile --stats=true ./async image.raw  (Tesla T4)  - excerpt of the stats reports
+[6/8] cuda_gpu_kern_sum
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)  Name
+    100.0      133,872,900        462  289,768.2  220,254.5   214,943   871,194    199,309.7  blur_shared(const unsigned char *, unsigned char *, int, int, int)
+
+[7/8] cuda_gpu_mem_time_sum
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)   StdDev (ns)  Operation
+     51.3      145,074,733    258  562,305.2  379,309.5   348,733  1,411,672    396,678.7  [CUDA memcpy Host-to-Device]
+     48.7      137,644,797    258  533,507.0  378,157.5   318,878  1,281,208    366,095.1  [CUDA memcpy Device-to-Host]
+
+[8/8] cuda_gpu_mem_size_sum
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)  Operation
+  1,713.832    258     6.643     4.211     4.202    16.777        4.978  [CUDA memcpy Host-to-Device]
+  1,711.276    258     6.633     4.194     4.194    16.777        4.983  [CUDA memcpy Device-to-Host]
+(4.2 MB copies = one band + halo; 16.8 MB copies = the whole-image synchronous comparison runs)

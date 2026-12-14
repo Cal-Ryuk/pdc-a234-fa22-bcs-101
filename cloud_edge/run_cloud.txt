@@ -1,0 +1,4 @@
+host=vm logical_cpus=2
+threads=1  76.07 ms per blur (avg of 10)
+threads=2  37.07 ms per blur (avg of 10)
+checksum=2114390673  wrote blur_cpu_vm.json

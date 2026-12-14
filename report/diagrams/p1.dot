@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; nodesep=0.18; ranksep=0.35; fontname="Helvetica"; node[fontname="Helvetica",fontsize=10,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#2a6fdb"]; edge[fontname="Helvetica",fontsize=9,color="#555555"];
+ subgraph cluster_th { label="3. Multithreading (same as 1, threads in ONE process)"; style="rounded"; color="#d9534f"; fontsize=11;
+   proc[label="1 Python process — 1 GIL\nthread 1 | thread 2 | ... | thread N\n(only one runs bytecode at a time)",fillcolor="#fbeaea",color="#d9534f"]; out3[label="summary_threaded.json"]; proc->out3; }
+ subgraph cluster_pp { label="2. Task / pipeline parallelism (3 stage processes + queues)"; style="rounded"; color="#5cb85c"; fontsize=11;
+   rd[label="reader (main)\nchunks of 10,000 lines"]; ps[label="Parse\nprocess",fillcolor="#e8f6e8",color="#5cb85c"]; fs[label="Filter/Transform\nprocess",fillcolor="#e8f6e8",color="#5cb85c"]; ag[label="Aggregate\nprocess",fillcolor="#e8f6e8",color="#5cb85c"]; out2[label="summary_pipeline.json"];
+   rd->ps[label="Queue q1\nchunk i+2"]; ps->fs[label="Queue q2\nchunk i+1"]; fs->ag[label="Queue q3\nchunk i"]; ag->out2; }
+ subgraph cluster_dp { label="1. Data parallelism (multiprocessing.Pool, N = 1/2/4/8)"; style="rounded"; color="#2a6fdb"; fontsize=11;
+   log1[label="log.txt\n500,000 lines",shape=cylinder,fillcolor="#fff7e0",color="#c98a00"];
+   split[label="root: split into\nN byte ranges"];
+   w1[label="worker 1\nParse→Filter→Aggregate"]; w2[label="worker 2\nParse→Filter→Aggregate"]; wn[label="worker N\nParse→Filter→Aggregate"];
+   merge[label="root: merge N partial\naggregates → summary_data_parallel.json"];
+   log1->split; split->w1; split->w2; split->wn[label="..."]; w1->merge; w2->merge; wn->merge; }
+}

@@ -1,0 +1,47 @@
+wrote 4096x4096 raw image to image.raw
+name, driver_version, memory.total [MiB]
+Tesla T4, 580.82.07, 15360 MiB
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+===== nvcc -O3 -arch=sm_75 -Xptxas -v naive.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z10blur_naivePKhPhi' for 'sm_75'
+ptxas info    : Function properties for _Z10blur_naivePKhPhi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 58.793 ms
+===== nvcc -O3 -arch=sm_75 -Xptxas -v optimized.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiii' for 'sm_75'
+ptxas info    : Function properties for _Z11blur_sharedPKhPhiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 740 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 11.095 ms
+===== nvcc -O3 -arch=sm_75 -Xptxas -v async.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiii' for 'sm_75'
+ptxas info    : Function properties for _Z11blur_sharedPKhPhiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 740 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 7.671 ms
+naive: 1.9539 ms/kernel (avg of 50), mismatches vs CPU = 0
+wrote kernel_metrics_naive.json (kernel 1.9539 ms)
+optimized: 1.1830 ms/kernel (avg of 50), static shared mem per block = 740 bytes, mismatches vs CPU = 0
+wrote kernel_metrics_optimized.json (kernel 1.1830 ms)
+
+Timeline of one asynchronous run (ms from start):
+  stream 0 H2D      0.0073 ->   0.3695
+  stream 0 kernel   0.3720 ->   0.6006
+  stream 0 D2H      0.6061 ->   0.9963
+  stream 1 H2D      0.0580 ->   0.7404
+  stream 1 kernel   0.7441 ->   0.9753
+  stream 1 D2H      0.9795 ->   1.3836
+  stream 2 H2D      0.0852 ->   1.1302
+  stream 2 kernel   1.1336 ->   1.3707
+  stream 2 D2H      1.3768 ->   1.7288
+  stream 3 H2D      0.1063 ->   1.5177
+  stream 3 kernel   1.5216 ->   1.7447
+  stream 3 D2H      1.7468 ->   2.0780
+
+async: compute-only 1.0825 ms | total incl. transfers 2.0670 ms (4 streams) vs 3.5921 ms synchronous | overlap saves 42.5% | mismatches vs CPU = 0
+wrote kernel_metrics_async.json (kernel 1.0825 ms, async total below)

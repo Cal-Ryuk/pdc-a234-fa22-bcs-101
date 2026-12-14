@@ -1,0 +1,5 @@
+host=claude logical_cpus=4
+threads=1  62.38 ms per blur (avg of 10)
+threads=2  31.52 ms per blur (avg of 10)
+threads=4  21.43 ms per blur (avg of 10)
+checksum=2114390673  wrote blur_cpu_claude.json

@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; fontname="Helvetica"; nodesep=0.25; node[fontname="Helvetica",fontsize=10,shape=box,style="rounded,filled",fillcolor="#eef3fb",color="#2a6fdb"]; edge[fontname="Helvetica",fontsize=9,color="#555555"];
+ drv[label="Driver (spark-submit spark_job.py)\nbuilds DAG, takeOrdered(20)"];
+ m[label="Spark Master\nspark://127.0.0.1:7077\nUI :8080",fillcolor="#fff7e0",color="#c98a00"];
+ subgraph cluster_w1 { label="Worker 1 (1 core)"; style=rounded; color="#5cb85c"; e1[label="Executor 0\nmap tasks: flatMap → (path,1)\nreduce tasks: reduceByKey(+)",fillcolor="#e8f6e8",color="#5cb85c"]; }
+ subgraph cluster_w2 { label="Worker 2 (1 core)"; style=rounded; color="#5cb85c"; e2[label="Executor 1\nmap tasks: flatMap → (path,1)\nreduce tasks: reduceByKey(+)",fillcolor="#e8f6e8",color="#5cb85c"]; }
+ log[label="log.txt\n8 input splits",shape=cylinder,fillcolor="#fff7e0",color="#c98a00"];
+ drv->m[label="register app"]; m->e1[label="launch"]; m->e2[label="launch"]; drv->e1[label="tasks",style=dashed]; drv->e2[label="tasks",style=dashed]; log->e1; log->e2; e1->e2[label="shuffle",dir=both,style=dashed,color="#d9534f"];
+}

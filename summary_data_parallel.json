@@ -1,0 +1,15 @@
+{
+  "roll": "FA22-BCS-101",
+  "mode": "data_parallel",
+  "num_workers": 4,
+  "elapsed_seconds": 0.2136,
+  "total_lines": 500000,
+  "status_counts": {
+    "2xx": 410306,
+    "3xx": 24934,
+    "4xx": 49693,
+    "5xx": 15067
+  },
+  "top_ip": "149.193.98.235",
+  "top_ip_requests": 302
+}

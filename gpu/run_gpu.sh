@@ -17,6 +17,8 @@ done
 ./optimized image.raw | tee run_optimized.txt
 ./async image.raw     | tee run_async.txt
 cat kernel_metrics_*.json
+# keep the clean benchmark results: the profiler runs below re-run the binaries and would overwrite them
+mkdir -p results && cp kernel_metrics_*.json async_timeline.csv async_vs_sync.json results/
 
 # profiler evidence (best effort - some hosted GPUs restrict perf counters)
 if command -v nsys >/dev/null; then
@@ -31,4 +33,5 @@ if command -v ncu >/dev/null; then
       --metrics l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum,l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,gpu__time_duration.sum \
       ./naive image.raw > ncu_naive.txt 2>&1 || true
 fi
+cp results/kernel_metrics_*.json . && cp results/async_timeline.csv results/async_vs_sync.json .
 rm -f image.raw *.raw

@@ -1,0 +1,17 @@
+# Nsight Compute (ncu) on Tesla T4, CC 7.5 - run by gpu/run_gpu.sh
+# metrics: l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum, l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum, dram__bytes_read.sum, gpu__time_duration.sum
+
+[naive]  blur_naive(const unsigned char *, unsigned char *, int) (256, 256, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 7.5
+    dram__bytes_read.sum                                       Mbyte        75.89
+    gpu__time_duration.sum                                        ms         2.50
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum                        0
+    l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum               Gbyte         1.17
+
+[optimized]  blur_shared(const unsigned char *, unsigned char *, int, int, int) (128, 256, 1)x(32, 16, 1), Context 1, Stream 7, Device 0, CC 7.5
+    dram__bytes_read.sum                                       Mbyte        30.07
+    gpu__time_duration.sum                                        ms         1.99
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum               13,107,200
+    l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum               Mbyte        81.12
+(second profiled launch identical: 30.09 MB DRAM, 1.99 ms, 13,107,200 shared wavefronts, 81.12 MB global loads)
+
+# note: ncu replays each kernel 3 passes, so gpu__time under the profiler is not the benchmark time.

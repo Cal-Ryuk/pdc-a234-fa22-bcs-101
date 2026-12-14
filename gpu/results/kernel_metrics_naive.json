@@ -1,0 +1,9 @@
+{
+  "roll": "FA22-BCS-101",
+  "version": "naive",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.9539,
+  "speedup_vs_naive": 1.00,
+  "mismatched_pixels_vs_cpu": 0
+}

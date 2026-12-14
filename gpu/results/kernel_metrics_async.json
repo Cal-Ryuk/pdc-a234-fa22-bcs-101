@@ -1,0 +1,10 @@
+{
+  "roll": "FA22-BCS-101",
+  "version": "async",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.0825,
+  "async_ms": 2.0670,
+  "speedup_vs_naive": 1.80,
+  "mismatched_pixels_vs_cpu": 0
+}

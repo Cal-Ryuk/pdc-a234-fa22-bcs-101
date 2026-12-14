@@ -1,0 +1,5 @@
+input,workers,run,job_seconds
+log8.txt(4M lines),1,1,6.36
+log8.txt(4M lines),1,2,6.31
+log8.txt(4M lines),2,1,4.46
+log8.txt(4M lines),2,2,4.68
